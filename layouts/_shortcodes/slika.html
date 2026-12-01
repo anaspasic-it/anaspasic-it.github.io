@@ -1,3 +1,5 @@
+{{- /* Slika iz foldera stranice. src (obavezno), alt, opis (potpis), stil (margine), uvecaj="1" (klik otvara veliku),
+       href i novi="1" (slika kao link), ikona="1" (mala ikona levo od teksta). */ -}}
 {{- $r := .Page.Resources.Get (.Get "src") -}}
 <figure class="slika{{ if .Get "ikona" }} ikona{{ end }}"{{ with .Get "stil" }} style="{{ . | safeCSS }}"{{ end }}>
 {{- with $r }}

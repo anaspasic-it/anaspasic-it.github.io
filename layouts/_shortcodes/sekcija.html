@@ -1,3 +1,5 @@
+{{- /* Sekcija stranice. boja: w (bela), b (svetla), m (tamna, beli tekst), ml (sa šarom); sirina: uska | sira; razmak="veci";
+       vrsta="istaknuto" (traka sa naslovom); pozadina (slika), video, sara, podloga (boja), preliv (boja preko slike). */ -}}
 {{- $poz := false -}}
 {{- with .Get "pozadina" }}{{ with $.Page.Resources.Get . }}{{ $poz = . }}{{ end }}{{ end -}}
 {{- $video := false -}}

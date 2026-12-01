@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ .Content }}
 {{- $vesti := where (where site.RegularPages "Type" "vest") "Params.u_listi" true -}}
-{{- $str := .Paginate $vesti.ByWeight }}
+{{- $str := .Paginate $vesti.ByDate.Reverse }}
 <div class="vesti">
 <div class="vesti-lista">
 {{- range $str.Pages }}{{ partial "vest-kartica.html" . }}{{ end }}

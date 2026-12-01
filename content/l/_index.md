@@ -1,1 +1,1 @@
-{"title": "News", "build": {"render": "never", "list": "never"}}
+{"title": "l", "build": {"render": "never", "list": "never"}}

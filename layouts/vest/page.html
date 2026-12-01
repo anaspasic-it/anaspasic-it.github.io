@@ -1,7 +1,14 @@
 {{ define "main" }}
-<header class="vest-zag">
-<h1>{{ .Title }}</h1>
+{{- $poz := false }}{{ with .Params.zag_pozadina }}{{ with $.Resources.Get . }}{{ $poz = . }}{{ end }}{{ end }}
+<header class="vest-zag{{ if or $poz .Params.zag_tamno }} tamno{{ end }}{{ if .Params.zag_puna }} puna{{ end }}"{{ with .Params.zag_podloga }} style="background-color:{{ . | safeCSS }}"{{ end }}>
+{{- with $poz }}{{ $b := .Fit "2000x2000 webp q78" }}
+<img class="sek-poz" src="{{ $b.RelPermalink }}" alt="" decoding="async">
+{{- with $.Params.zag_preliv }}<div class="sek-preliv" style="background:{{ . | safeCSS }}"></div>{{ end }}
+{{- end }}
+<div class="vest-zag-in">
+<h1>{{ with .Params.naslov_html }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end }}</h1>
 {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ end }}
+</div>
 </header>
 {{ .Content }}
 <div class="vest-dno">

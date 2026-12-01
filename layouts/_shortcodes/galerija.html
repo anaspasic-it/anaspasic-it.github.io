@@ -1,3 +1,5 @@
+{{- /* Galerija od slika čije ime počinje datim prefiksom, po redu imena.
+       vrsta: default (mreža kvadrata), photoFeed (slike u prirodnom odnosu), slideshow, horizontalFeed (niz iste visine). */ -}}
 {{- $pre := .Get "prefiks" -}}
 {{- $vrsta := .Get "vrsta" | default "default" -}}
 {{- $slike := sort (.Page.Resources.Match (printf "%s*" $pre)) "Name" -}}
@@ -10,14 +12,30 @@
 <a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $opis }}" loading="lazy" decoding="async"></a>
 {{- end }}
 </div>
+{{- if gt (len $slike) 1 }}
 <button class="sl-pret" type="button" aria-label="Precedente"></button>
 <button class="sl-sled" type="button" aria-label="Successiva"></button>
+{{- end }}
+</div>
+{{- else if eq $vrsta "photoFeed" }}
+<div class="zid-omot"><div class="zid" style="--n:{{ .Get "kolone" | default 3 }}">
+{{- range $slike }}
+{{- $v := .Fit "1920x1920 webp q82" }}{{ $m := .Fit "700x1400 webp q78" }}{{ $red := add (div (mul .Height 100) .Width) 10 }}{{ $opis := index $opisi .Name | default "" }}
+<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}" style="grid-row-end:span {{ $red }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ $opis }}" loading="lazy" decoding="async">{{ with $opis }}<span class="natpis">{{ . }}</span>{{ end }}</a>
+{{- end }}
+</div></div>
+{{- else if eq $vrsta "horizontalFeed" }}
+<div class="niz">
+{{- range $slike }}
+{{- $v := .Fit "1920x1920 webp q82" }}{{ $m := .Fit "1600x400 webp q80" }}{{ $opis := index $opisi .Name | default "" }}
+<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ $opis }}" loading="lazy" decoding="async"></a>
+{{- end }}
 </div>
 {{- else }}
 <div class="mreza" style="--n:{{ .Get "kolone" | default 3 }}">
 {{- range $slike }}
 {{- $v := .Fit "1920x1920 webp q82" }}{{ $m := .Fill "540x540 Center webp q78" }}{{ $opis := index $opisi .Name | default "" }}
-<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $m.RelPermalink }}" width="540" height="540" alt="{{ $opis }}" loading="lazy" decoding="async"></a>
+<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $m.RelPermalink }}" width="540" height="540" alt="{{ $opis }}" loading="lazy" decoding="async">{{ with $opis }}<span class="natpis">{{ . }}</span>{{ end }}</a>
 {{- end }}
 </div>
 {{- end }}

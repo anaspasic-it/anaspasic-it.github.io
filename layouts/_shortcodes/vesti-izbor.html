@@ -1,0 +1,30 @@
+{{- /* Izabrane vesti na običnoj stranici. izgled: "mreza" (kao na strani News), "redovi" ili "plocice". */ -}}
+{{- $izgled := .Get "izgled" | default "mreza" -}}
+<div class="izbor izbor-{{ $izgled }}">
+{{- range split (.Get "strane") "," }}
+{{- $putanja := . }}
+{{- with site.GetPage (printf "/%s" .) }}
+{{- $veza := .RelPermalink }}
+{{- $slika := .Resources.Get (.Params.slika | default "-") }}
+{{- if eq $izgled "plocice" }}
+<a class="plocica" href="{{ $veza }}">
+{{- with $slika }}{{ $m := .Fill "600x600 Center webp q78" }}<img src="{{ $m.RelPermalink }}" width="600" height="600" alt="" loading="lazy" decoding="async">{{ end }}
+<span class="plocica-tekst">{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ end }}<strong>{{ .Title }}</strong></span>
+</a>
+{{- else if eq $izgled "redovi" }}
+<article class="red">
+<div class="red-tekst">
+<h2><a href="{{ $veza }}">{{ .Title }}</a></h2>
+{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ end }}
+{{ with (.Params.izvod_dug | default .Params.izvod) }}<div class="red-izvod">{{ . | safeHTML }}</div>{{ end }}
+</div>
+{{- with $slika }}{{ $m := .Fill "560x392 Center webp q78" }}
+<a class="red-slika" href="{{ $veza }}" tabindex="-1" aria-hidden="true"><img src="{{ $m.RelPermalink }}" width="560" height="392" alt="" loading="lazy" decoding="async"></a>
+{{- end }}
+</article>
+{{- else }}{{ partial "vest-kartica.html" . }}
+{{- end }}
+{{- else }}{{ warnf "vesti-izbor na %s: nema strane %q" $.Page.RelPermalink $putanja }}
+{{- end }}
+{{- end }}
+</div>

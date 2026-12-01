@@ -1,0 +1,14 @@
+{{- /* Kartica u mreži: slika sa naslovom ili tekstom. oblik="krug" (okrugla sličica, tekst ispod) ili "traka" (naslov preko slike). */ -}}
+{{- $oblik := .Get "oblik" | default "traka" -}}
+{{- $href := .Get "href" -}}
+{{- $r := false }}{{ with .Get "src" }}{{ $r = $.Page.Resources.Get . }}{{ end -}}
+{{- if $href }}<a class="kartica" href="{{ $href }}"{{ if .Get "novi" }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="kartica">{{ end }}
+{{- with $r }}
+  {{- $m := . }}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+    {{- if eq $oblik "krug" }}{{ $m = .Fill "240x240 Center webp q80" }}{{ else }}{{ $m = .Fill "600x360 Center webp q78" }}{{ end }}
+  {{- end }}
+<span class="k-slika"><img src="{{ $m.RelPermalink }}" alt="" loading="lazy" decoding="async"></span>
+{{- end }}
+{{ .Inner | safeHTML }}
+{{- if $href }}</a>{{ else }}</div>{{ end -}}

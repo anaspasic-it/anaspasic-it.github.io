@@ -1,0 +1,27 @@
+baseURL = "https://anaspasic-it.github.io/"
+locale = "it"
+title = "Ana Spasic"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[pagination]
+  pagerSize = 10
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 80
+
+# Stranice su pisane kao HTML fajlovi (sadržaj je naš, prenet sa starog sajta),
+# a Hugo ih podrazumevano ne dozvoljava.
+[security]
+  allowContent = ['.*']
+
+# Originalne fotografije ostaju u projektu, a na sajt idu samo smanjene verzije.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+
+[params]
+  vlasnik = "Ana Spasic"

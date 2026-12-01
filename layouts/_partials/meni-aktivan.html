@@ -1,0 +1,6 @@
+{{- /* Vraća true ako je stavka menija, ili neka ispod nje, trenutna stranica. */ -}}
+{{- $akt := eq .stavka.url .tren -}}
+{{- range .stavka.deca -}}
+  {{- if partial "meni-aktivan.html" (dict "stavka" . "tren" $.tren) }}{{ $akt = true }}{{ end -}}
+{{- end -}}
+{{- return $akt -}}

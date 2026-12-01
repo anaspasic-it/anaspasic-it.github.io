@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ .Content }}
+{{- $vesti := where (where site.RegularPages "Type" "vest") "Params.u_listi" true -}}
+{{- $str := .Paginate $vesti.ByWeight }}
+<div class="vesti">
+<div class="vesti-lista">
+{{- range $str.Pages }}
+{{- $veza := .RelPermalink }}
+<article class="vest-kartica">
+{{- with .Resources.Get (.Params.slika | default "-") }}{{ $m := .Fill "600x420 Center webp q78" }}
+<a class="mala" href="{{ $veza }}" tabindex="-1" aria-hidden="true"><img src="{{ $m.RelPermalink }}" width="600" height="420" alt="" loading="lazy" decoding="async"></a>
+{{- end }}
+<h2><a href="{{ $veza }}">{{ .Title }}</a></h2>
+{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ end }}
+{{ with .Params.izvod }}<div class="izvod">{{ . | safeHTML }}</div>{{ end }}
+</article>
+{{- end }}
+</div>
+<nav class="strane" aria-label="Pagine">
+{{ if $str.HasPrev }}<a class="novije" href="{{ $str.Prev.URL }}">Nuovi post</a>{{ end }}
+{{ if $str.HasNext }}<a class="starije" href="{{ $str.Next.URL }}">Post precedenti</a>{{ end }}
+</nav>
+</div>
+{{ end }}

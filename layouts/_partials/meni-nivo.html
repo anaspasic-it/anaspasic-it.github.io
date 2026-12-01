@@ -1,0 +1,9 @@
+{{- /* Jedan nivo menija; poziva sam sebe za podmenije. */ -}}
+{{- $n := .nivo -}}
+<ul class="m{{ cond (gt $n 3) 3 $n }}">
+{{- range .stavke }}
+<li class="{{ if .deca }}ima{{ end }}{{ if partial "meni-aktivan.html" (dict "stavka" . "tren" $.tren) }} akt{{ end }}"><a href="{{ .url }}">{{ .ime }}</a>
+{{- with .deca }}<button class="m-vise" type="button" aria-label="Sottomenu"></button>
+{{- partial "meni-nivo.html" (dict "stavke" . "nivo" (add $n 1) "tren" $.tren) }}{{ end }}</li>
+{{- end }}
+</ul>

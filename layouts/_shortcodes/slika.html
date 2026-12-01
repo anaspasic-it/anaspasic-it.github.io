@@ -1,0 +1,18 @@
+{{- $r := .Page.Resources.Get (.Get "src") -}}
+<figure class="slika{{ if .Get "ikona" }} ikona{{ end }}"{{ with .Get "stil" }} style="{{ . | safeCSS }}"{{ end }}>
+{{- with $r }}
+  {{- $velika := . }}{{ $glavna := . }}{{ $skup := "" }}
+  {{- $obrada := in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+  {{- if $obrada }}
+    {{- $velika = .Fit "1920x1920 webp q82" }}
+    {{- $glavna = .Fit "1200x2400 webp q80" }}
+    {{- $mala := .Fit "600x1200 webp q78" }}
+    {{- $skup = printf "%s %dw, %s %dw" $mala.RelPermalink $mala.Width $glavna.RelPermalink $glavna.Width }}
+  {{- end }}
+  {{- $href := $.Get "href" }}
+  {{- if $.Get "uvecaj" }}<a class="uvecaj" href="{{ $velika.RelPermalink }}">{{ else if $href }}<a href="{{ $href }}"{{ if $.Get "novi" }} target="_blank" rel="noopener"{{ end }}>{{ end -}}
+  <img src="{{ $glavna.RelPermalink }}"{{ with $skup }} srcset="{{ . }}" sizes="(min-width: 700px) 50vw, 100vw"{{ end }}{{ if $obrada }} width="{{ $glavna.Width }}" height="{{ $glavna.Height }}"{{ end }} alt="{{ $.Get "alt" }}" loading="lazy" decoding="async">
+  {{- if or ($.Get "uvecaj") $href }}</a>{{ end }}
+{{- end }}
+{{- with .Get "opis" }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

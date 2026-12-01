@@ -1,0 +1,15 @@
+{{- $poz := false -}}
+{{- with .Get "pozadina" }}{{ with $.Page.Resources.Get . }}{{ $poz = . }}{{ end }}{{ end -}}
+{{- $stil := slice -}}
+{{- with .Get "podloga" }}{{ $stil = $stil | append (printf "background-color:%s" .) }}{{ end -}}
+{{- with .Get "sara" }}{{ with $.Page.Resources.Get . }}{{ $stil = $stil | append (printf "background-image:url(%s)" .RelPermalink) }}{{ end }}{{ end -}}
+<section class="sek sek-{{ .Get "boja" | default "w" }} {{ .Get "sirina" | default "uska" }}{{ with .Get "razmak" }} r-{{ . }}{{ end }}{{ with .Get "vrsta" }} {{ . }}{{ end }}{{ if $poz }} ima-poz{{ end }}"{{ with $stil }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
+{{- with $poz }}
+{{- $a := .Fit "1000x1000 webp q75" }}{{ $b := .Fit "2000x2000 webp q78" }}
+<img class="sek-poz" src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} {{ $a.Width }}w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="100vw" alt="" decoding="async">
+{{- with $.Get "preliv" }}<div class="sek-preliv" style="opacity:{{ . }}"></div>{{ end }}
+{{- end }}
+<div class="sek-in">
+{{ .Inner | safeHTML }}
+</div>
+</section>

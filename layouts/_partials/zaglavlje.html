@@ -1,0 +1,15 @@
+{{- $tren := .RelPermalink -}}
+{{- if eq .Type "vest" }}{{ $tren = "/news-/" }}{{ end -}}
+{{- $logo := resources.Get "slike/logo.jpg" -}}
+{{- $l1 := $logo.Resize "289x webp q90" -}}
+{{- $l2 := $logo.Resize "410x webp q90" -}}
+<header class="zag">
+<div class="zag-in">
+<a class="logo" href="/"><img src="{{ $l1.RelPermalink }}" srcset="{{ $l1.RelPermalink }} 1x, {{ $l2.RelPermalink }} 1.4x" width="289" height="60" alt="Ana Spasić"></a>
+<button class="meni-dugme" type="button" aria-label="Menu" aria-controls="meni"><span></span></button>
+<nav id="meni" aria-label="Menu">
+<button class="meni-zatvori" type="button" aria-label="Chiudi menu"></button>
+{{ partial "meni-nivo.html" (dict "stavke" hugo.Data.meni "nivo" 1 "tren" $tren) }}
+</nav>
+</div>
+</header>

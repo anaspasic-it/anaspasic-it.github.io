@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "it" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} :: {{ site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<link rel="preload" href="/fonts/metropolis-400.woff2" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+{{- /* Slike se objavljuju samo u obrađenim veličinama; ostali fajlovi stranice (mp3, mp4, pdf) uvek. */ -}}
+{{- range .Resources }}{{ if ne .ResourceType "image" }}{{ $_ := .RelPermalink }}{{ end }}{{ end }}
+{{ partial "zaglavlje.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "podnozje.html" . }}
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>

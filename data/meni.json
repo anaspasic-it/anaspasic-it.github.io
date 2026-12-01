@@ -1,0 +1,206 @@
+[
+ {
+  "ime": "Home",
+  "url": "/"
+ },
+ {
+  "ime": "Chi sono",
+  "url": "/chi-sono/",
+  "deca": [
+   {
+    "ime": "GALLERY",
+    "url": "/gallery/",
+    "deca": [
+     {
+      "ime": "Il RICORDO CHE SE NE HA",
+      "url": "/il-ricordo-che-se-ne-ha2/"
+     },
+     {
+      "ime": "POESIA E CANTO",
+      "url": "/poesia-e-canto/"
+     },
+     {
+      "ime": "LEZIONI DI SUONO #1",
+      "url": "/lezioni-di-suono-1/"
+     },
+     {
+      "ime": "IL RICORDO",
+      "url": "/il-ricordo/"
+     },
+     {
+      "ime": "Celebrazione Merce Cunningham",
+      "url": "/celebrazione-merce-cunningham/"
+     },
+     {
+      "ime": "CANGIULLO futurista dissidente",
+      "url": "/cangiullo-futurista-dissidente/"
+     },
+     {
+      "ime": "CERCHINCITTA'",
+      "url": "/cerchincitta/"
+     },
+     {
+      "ime": "ATLAS",
+      "url": "/atlas/"
+     },
+     {
+      "ime": "Museo Novecento Milano",
+      "url": "/museo-novecento-milano/"
+     },
+     {
+      "ime": "Bastione Borghetto Piacenza",
+      "url": "/bastione-borghetto-piacenza/"
+     },
+     {
+      "ime": "NOVATRIX",
+      "url": "/novatrix/"
+     },
+     {
+      "ime": "USA",
+      "url": "/baltimore-hartford/"
+     },
+     {
+      "ime": "FLUTE-like VOICE XX",
+      "url": "/flute-like-voice-xx/"
+     },
+     {
+      "ime": "FUTURVOCE LUCCA",
+      "url": "/futurvoce-lucca/"
+     },
+     {
+      "ime": "CAGE 1-13",
+      "url": "/cage-1-13/"
+     },
+     {
+      "ime": "SONO LE NUVOLE",
+      "url": "/sono-le-nuvole/"
+     },
+     {
+      "ime": "FUTURVOCE ROMA",
+      "url": "/futurvoce-roma/"
+     },
+     {
+      "ime": "FLAUTATA VOCE XXY",
+      "url": "/flautata-voce-xxy/"
+     },
+     {
+      "ime": "Copia di POESIA E CANTO",
+      "url": "/copia-di-poesia-e-canto/"
+     }
+    ]
+   },
+   {
+    "ime": "BIO",
+    "url": "/bio2/"
+   }
+  ]
+ },
+ {
+  "ime": "Eventi",
+  "url": "/eventi/",
+  "deca": [
+   {
+    "ime": "Voice Scriptures",
+    "url": "/scritture-vocali2/",
+    "deca": [
+     {
+      "ime": "I miei lavori",
+      "url": "/scritture-vocali/",
+      "deca": [
+       {
+        "ime": "FUTURVOICE",
+        "url": "/i-miei-lavori/nella-giungla/"
+       },
+       {
+        "ime": "Canto delle Nuvole",
+        "url": "/i-miei-lavori/nuove-prospettive/"
+       },
+       {
+        "ime": "voice & video sculptures",
+        "url": "/voice-video-scriptures/"
+       },
+       {
+        "ime": "THE PLAINS OF PO",
+        "url": "/the-plains-of-po/"
+       },
+       {
+        "ime": "BONJOUR STRONZESSE!",
+        "url": "/bonjour-stronzesse/"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ime": "Soloing",
+    "url": "/soloing/",
+    "deca": [
+     {
+      "ime": "Serre Torrigiani",
+      "url": "/serre-torrigiani/"
+     },
+     {
+      "ime": "Museo del Novecento Firenze",
+      "url": "/museo-del-novecento-firenze/"
+     }
+    ]
+   },
+   {
+    "ime": "Ensembles",
+    "url": "/ensembles/",
+    "deca": [
+     {
+      "ime": "Arte torna arte",
+      "url": "/arte-torna-arte/"
+     },
+     {
+      "ime": "Petali Sonori",
+      "url": "/petali-sonori/"
+     },
+     {
+      "ime": "Blois, France",
+      "url": "/blois-france/"
+     },
+     {
+      "ime": "ECO",
+      "url": "/eco/",
+      "deca": [
+       {
+        "ime": "Sibiu",
+        "url": "/sibiu/"
+       },
+       {
+        "ime": "Rasnov",
+        "url": "/rasnov/"
+       },
+       {
+        "ime": "Bucarest",
+        "url": "/bucarest/"
+       }
+      ]
+     },
+     {
+      "ime": "FLAUTATA VOCE XX",
+      "url": "/flautata-voce-xx/"
+     },
+     {
+      "ime": "IL RICORDO che se ne ha",
+      "url": "/il-ricordo-che-se-ne-ha/"
+     },
+     {
+      "ime": "MALEBOLGE",
+      "url": "/malebolge/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ime": "News",
+  "url": "/news-/"
+ },
+ {
+  "ime": "Contatto",
+  "url": "/contatto/"
+ }
+]

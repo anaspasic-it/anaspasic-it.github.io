@@ -1,0 +1,23 @@
+{{- $pre := .Get "prefiks" -}}
+{{- $vrsta := .Get "vrsta" | default "default" -}}
+{{- $slike := sort (.Page.Resources.Match (printf "%s*" $pre)) "Name" -}}
+{{- $opisi := .Page.Params.opisi | default dict -}}
+{{- if eq $vrsta "slideshow" }}
+<div class="slajder">
+<div class="slajder-traka">
+{{- range $slike }}
+{{- $v := .Fit "1920x1920 webp q82" }}{{ $s := .Fit "1280x1280 webp q80" }}{{ $opis := index $opisi .Name | default "" }}
+<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $opis }}" loading="lazy" decoding="async"></a>
+{{- end }}
+</div>
+<button class="sl-pret" type="button" aria-label="Precedente"></button>
+<button class="sl-sled" type="button" aria-label="Successiva"></button>
+</div>
+{{- else }}
+<div class="mreza" style="--n:{{ .Get "kolone" | default 3 }}">
+{{- range $slike }}
+{{- $v := .Fit "1920x1920 webp q82" }}{{ $m := .Fill "540x540 Center webp q78" }}{{ $opis := index $opisi .Name | default "" }}
+<a class="uvecaj" data-g="{{ $pre }}" href="{{ $v.RelPermalink }}"{{ with $opis }} data-opis="{{ . }}"{{ end }}><img src="{{ $m.RelPermalink }}" width="540" height="540" alt="{{ $opis }}" loading="lazy" decoding="async"></a>
+{{- end }}
+</div>
+{{- end }}
